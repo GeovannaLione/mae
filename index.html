@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Minha Mãe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #000000;
+            --text-color: #ffffff;
+            --accent-color: #f8f8f8;
+            --secondary-text: #a0a0a0;
+            --blue-bg: #BDE5F2;
+            --dark-text: #2C3E50;
+            --font-main: 'Outfit', sans-serif;
+            --transition-page: 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow: hidden; /* Impede scroll comum para usar as setas */
+            height: 100vh;
+        }
+
+        /* Sistema de Slides */
+        .slider-container {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity var(--transition-page), visibility var(--transition-page);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Setas de Navegação */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            padding: 20px;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-arrow:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-arrow.left { left: 20px; }
+        .nav-arrow.right { right: 20px; }
+        .nav-arrow.hidden { display: none; }
+
+        /* Estilo Específico das Páginas */
+        
+        /* 1. Início */
+        .hero {
+            background-color: var(--blue-bg);
+            text-align: center;
+        }
+        .hero h1 { color: var(--dark-text); font-size: 2.5rem; font-weight: 300; margin-bottom: 20px; }
+        .hero p { color: #5D7B8A; letter-spacing: 2px; }
+
+        /* 2. Carta */
+        .letter-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('foto 5.jpeg'); /* Imagem de fundo da carta */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 40px;
+        }
+        .letter-content {
+            max-width: 800px;
+            text-align: center;
+        }
+        .letter-content h2 { font-size: 4rem; font-weight: 800; text-transform: uppercase; margin-bottom: 40px; }
+        .letter-content p { font-size: 1.2rem; margin-bottom: 20px; font-weight: 300; }
+
+        /* 3. Memórias */
+        .memories-section {
+            background-color: #fdfdfd;
+            color: #333;
+            padding: 60px;
+        }
+        .memories-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .montage-img {
+            max-width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .memories-text {
+            flex: 1;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+        .memories-footer {
+            margin-top: 40px;
+            font-size: 1.5rem;
+            text-align: center;
+            width: 100%;
+            font-weight: 600;
+            color: #000;
+        }
+
+        /* 4. Memórias 2 (Com Bordas Azuis) */
+        .memories-2-section {
+            background-color: #ffffff;
+            color: #2C3E50;
+            padding: 40px;
+        }
+        .memories-2-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border: 15px solid var(--blue-bg); /* Borda azul em tudo */
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            background: white;
+        }
+        .memories-2-img {
+            max-width: 100%;
+            height: auto;
+            border: 8px solid var(--blue-bg); /* Borda azul na foto */
+            border-radius: 4px;
+        }
+        .memories-2-text {
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        /* 5. Quiz */
+        .quiz-section {
+            background-color: #1a1a1a;
+            flex-direction: column;
+            padding: 40px;
+        }
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+        .quiz-question { 
+            font-size: 1.6rem; 
+            margin-bottom: 30px; 
+            color: #fff;
+            font-weight: 300;
+        }
+        .quiz-options { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px; 
+            margin-bottom: 30px;
+        }
+        .quiz-card {
+            background: var(--blue-bg);
+            border-radius: 15px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            border: 4px solid transparent;
+        }
+        .quiz-card:hover {
+            transform: scale(1.05);
+            border-color: #fff;
+        }
+        .quiz-card img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .quiz-card span {
+            color: var(--dark-text);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+        }
+        #quiz-result {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(189, 229, 242, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Estilos da Brincadeira da Foto */
+        .quiz-avatar-container {
+            position: relative;
+            margin-bottom: 30px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .quiz-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--blue-bg);
+            transition: transform 0.3s ease;
+        }
+        .quiz-avatar:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        .mother-phrase-bubble {
+            background: var(--blue-bg);
+            color: var(--dark-text);
+            padding: 15px 25px;
+            border-radius: 20px;
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .mother-phrase-bubble.show {
+            opacity: 1;
+            top: -60px;
+        }
+        .mother-phrase-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            margin-left: -10px;
+            border-width: 10px 10px 0;
+            border-style: solid;
+            border-color: var(--blue-bg) transparent transparent;
+        }
+        @media (max-width: 800px) {
+            .memories-grid { flex-direction: column; text-align: center; }
+            .montage-img { max-width: 100%; }
+            .nav-arrow { padding: 10px; font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <!-- Setas -->
+        <button class="nav-arrow left hidden" id="prevBtn">&#10094;</button>
+        <button class="nav-arrow right" id="nextBtn">&#10095;</button>
+
+        <!-- Slide 1: Início -->
+        <section class="slide active hero" id="slide-0">
+            <div class="hero-content">
+                <p>Mesmo quando o silêncio aparece...</p>
+                <h1>meu amor por você continua aqui.</h1>
+            </div>
+        </section>
+
+        <!-- Slide 2: Carta -->
+        <section class="slide letter-section" id="slide-1">
+            <div class="letter-content">
+                <h2>Mãe</h2>
+                <p>Talvez eu nunca tenha encontrado as palavras certas para demonstrar tudo o que sinto.</p>
+                <p>Talvez eu tenha errado em muitos momentos.</p>
+                <p>Mas existe uma coisa que nunca mudou: <strong>o amor que eu sinto por você.</strong></p>
+                <p>Você esteve presente em fases da minha vida em que eu nem sabia como continuar.</p>
+                <p>Obrigado por nunca desistir de mim, mesmo nos meus piores momentos.</p>
+                <p style="font-size: 2rem; margin-top: 40px;">Eu te amo.</p>
+            </div>
+        </section>
+
+        <!-- Slide 3: Memórias -->
+        <section class="slide memories-section" id="slide-2">
+            <div style="width: 100%;">
+                <div class="memories-grid">
+                    <img src="foto 8.jpeg" alt="Memórias" class="montage-img">
+                    <div class="memories-text">
+                        <p>"Lembra das vezes em que você fazia de tudo só pra me ver sorrir?</p>
+                        <br>
+                        <p>Na época eu talvez não percebesse...</p>
+                        <p>mas hoje eu vejo o quanto você fez por mim."</p>
+                    </div>
+                </div>
+                <div class="memories-footer">
+                    <p>Algumas das minhas melhores memórias sempre vão ter você nelas.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Memórias 2 -->
+        <section class="slide memories-2-section" id="slide-3">
+            <div class="memories-2-container">
+                <img src="foto 3.jpeg" alt="Memórias Especiais" class="memories-2-img">
+                <div class="memories-2-text">
+                    <p>Lembra das vezes em que você fazia de tudo só pra me ver sorrir?</p>
+                    <p>Na época eu talvez não percebesse...</p>
+                    <p>mas hoje eu vejo o quanto você fez por mim.</p>
+                    <br>
+                    <p style="font-weight: 600; font-size: 1.4rem;">Algumas das minhas melhores memórias sempre vão ter você nelas.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide quiz-section" id="slide-4">
+            <div class="quiz-container">
+                <div class="quiz-avatar-container" onclick="generateMotherPhrase()">
+                    <div class="mother-phrase-bubble" id="phrase-bubble">Eu não sou todo mundo!</div>
+                    <img src="foto 9.jpeg" alt="Mãe" class="quiz-avatar">
+                </div>
+                
+                <h2 style="margin-bottom: 20px; color: var(--blue-bg); letter-spacing: 2px;">QUIZ DA MAMÃE</h2>
+                <p class="quiz-question" id="quiz-question">O que ela sempre diz quando eu vou sair?</p>
+                
+                <div class="quiz-options" id="quiz-options">
+                    <button class="quiz-card" onclick="checkAnswer(true)">
+                        <img src="foto 1.jpeg" alt="Opção 1">
+                        <span>"Leva o casaco!"</span>
+                    </button>
+                    <button class="quiz-card" onclick="checkAnswer(true)">
+                        <img src="foto 2.jpeg" alt="Opção 2">
+                        <span>"Juízo, hein?"</span>
+                    </button>
+                    <button class="quiz-card" onclick="checkAnswer(true)">
+                        <img src="foto 4.jpeg" alt="Opção 3">
+                        <span>"Me avisa quando chegar!"</span>
+                    </button>
+                </div>
+
+                <div id="quiz-result" class="hidden">
+                    <p>Ela sempre acerta! ❤️</p>
+                    <button class="btn-premium" style="margin-top: 20px; opacity: 1; border-color: var(--blue-bg); color: var(--blue-bg);" onclick="location.reload()">Reiniciar Homenagem</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('nextBtn');
+        const prevBtn = document.getElementById('prevBtn');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+
+            // Gerenciar visibilidade das setas
+            prevBtn.classList.toggle('hidden', currentSlide === 0);
+            nextBtn.classList.toggle('hidden', currentSlide === slides.length - 1);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        });
+
+        // Lógica do Quiz (Simples)
+        function checkAnswer(option) {
+            const result = document.getElementById('quiz-result');
+            result.classList.remove('hidden');
+            
+            // Pequeno efeito visual
+            const btns = document.querySelectorAll('.quiz-btn');
+            btns.forEach(btn => btn.style.opacity = '0.5');
+            
+            setTimeout(() => {
+                alert("Você conhece ela bem! ❤️");
+            }, 500);
+        }
+
+        // Gerador de Frases de Mãe
+        const motherPhrases = [
+            "Eu não sou todo mundo!",
+            "Se eu for aí e achar...",
+            "Na volta a gente compra.",
+            "Você não é todo mundo!",
+            "Pergunta pro seu pai.",
+            "Coração de mãe não se engana.",
+            "Vou contar até 3...",
+            "Em casa a gente conversa!",
+            "Tá levando o casaco?",
+            "Se você quebrar, você que apanha!"
+        ];
+
+        function generateMotherPhrase() {
+            const bubble = document.getElementById('phrase-bubble');
+            const randomPhrase = motherPhrases[Math.floor(Math.random() * motherPhrases.length)];
+            
+            bubble.innerText = randomPhrase;
+            bubble.classList.add('show');
+            
+            setTimeout(() => {
+                bubble.classList.remove('show');
+            }, 2500);
+        }
+
+        // Suporte a teclas de seta
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextBtn.click();
+            if (e.key === 'ArrowLeft') prevBtn.click();
+        });
+    </script>
+</body>
+</html>

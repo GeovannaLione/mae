@@ -1,0 +1,165 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --accent-color: #f8f8f8;
+    --secondary-text: #a0a0a0;
+    --font-main: 'Outfit', sans-serif;
+    --transition-slow: 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Utilitários */
+.hidden {
+    display: none !important;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Seção Hero */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--secondary-text);
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 40px;
+}
+
+/* Botão Premium */
+.btn-premium {
+    background: transparent;
+    border: 1px solid var(--accent-color);
+    color: var(--text-color);
+    padding: 15px 40px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-premium:hover {
+    background: var(--text-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Seção da Carta */
+.letter-section {
+    min-height: 100vh;
+    padding-top: 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.letter-section.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.letter-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 60px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    margin-bottom: 60px;
+}
+
+.letter-card h2 {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    color: var(--accent-color);
+}
+
+.letter-content p {
+    font-size: 1.15rem;
+    margin-bottom: 25px;
+    color: #e0e0e0;
+    font-weight: 300;
+}
+
+.highlight {
+    font-size: 1.5rem !important;
+    margin-top: 40px;
+    font-weight: 400 !important;
+    color: #fff !important;
+    text-align: right;
+}
+
+/* Rodapé */
+.footer {
+    text-align: center;
+    padding: 40px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-phrases {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.phrase {
+    font-size: 0.9rem;
+    color: var(--secondary-text);
+    font-weight: 300;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+/* Animações Iniciais */
+.fade-in {
+    animation: fadeIn 2s ease-out forwards;
+}
+
+.fade-in-delay {
+    animation: fadeIn 2s ease-out 1s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .hero-content h1 { font-size: 1.8rem; }
+    .letter-card { padding: 30px 20px; }
+    .letter-content p { font-size: 1.05rem; }
+}
